@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import { siteStatus } from "@/config/siteStatus";
+import { LanguageProvider } from "@/context/LanguageContext";
 
 export const viewport: Viewport = {
   themeColor: "#7c1119",
@@ -10,7 +12,7 @@ export const viewport: Viewport = {
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://shivshaktisevafoundation.in";
 
-export const metadata: Metadata = {
+const defaultMetadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: "शिवशक्ति सेवा फाउंडेशन | मानव सेवा • राहत कार्य • पुनर्वास",
   description:
@@ -64,13 +66,32 @@ export const metadata: Metadata = {
   manifest: "/manifest.json",
 };
 
-import { LanguageProvider } from "@/context/LanguageContext";
+export function generateMetadata(): Metadata {
+  if (siteStatus.suspended) {
+    return {
+      title: siteStatus.title,
+      description: siteStatus.message,
+      robots: { index: false, follow: false },
+    };
+  }
+  return defaultMetadata;
+}
 
 export default function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  if (siteStatus.suspended) {
+    return (
+      <html lang="en" dir="ltr">
+        <body className="min-h-screen bg-brand-cream-50 text-brand-charcoal-900 antialiased">
+          {children}
+        </body>
+      </html>
+    );
+  }
+
   return (
     <html lang="hi" dir="ltr" className="scroll-smooth">
       <head>
