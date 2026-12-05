@@ -85,7 +85,7 @@ export default function RootLayout({
   if (siteStatus.suspended) {
     return (
       <html lang="en" dir="ltr">
-        <body className="min-h-screen bg-brand-cream-50 text-brand-charcoal-900 antialiased">
+        <body className="min-h-screen bg-[#090a0f] text-zinc-100 antialiased">
           {children}
         </body>
       </html>
